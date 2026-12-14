@@ -1,0 +1,337 @@
+% Hidden Risk -- research proposal slides (Beamer, metropolis theme)
+% Overleaf: upload main.tex and the figures/ folder; compile with pdfLaTeX (or XeLaTeX for the Fira font).
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=fraction,block=fill]{metropolis}
+
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{appendixnumberbeamer}% references and closing slide are not counted in the total
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{pifont}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,fit,positioning}
+
+% ---- Colours: blue = visible (AIS) fishing, coral = hidden fishing, green = reserve -------------
+\definecolor{ocean}{HTML}{0B3C5D}
+\definecolor{visible}{HTML}{2A6F97}
+\definecolor{hidden}{HTML}{E07A5F}
+\definecolor{reserve}{HTML}{6A994E}
+\setbeamercolor{palette primary}{bg=ocean,fg=white}
+\setbeamercolor{progress bar}{fg=hidden,bg=ocean!25}
+\setbeamercolor{title separator}{fg=hidden}
+\setbeamercolor{alerted text}{fg=hidden!85!black}
+\setbeamercolor{block title}{bg=ocean!12,fg=ocean}
+\setbeamercolor{block body}{bg=ocean!4}
+\setbeamercolor{block title alerted}{bg=hidden!18,fg=hidden!70!black}
+\setbeamercolor{block body alerted}{bg=hidden!6}
+
+\newcommand{\yes}{\textcolor{reserve}{\ding{51}}}
+\newcommand{\no}{\textcolor{hidden}{\ding{55}}}
+\newcommand{\vis}[1]{\textcolor{visible}{\textbf{#1}}}
+\newcommand{\hid}[1]{\textcolor{hidden!85!black}{\textbf{#1}}}
+\newcommand{\hab}[1]{\textcolor{reserve!80!black}{\textbf{#1}}}
+\newcommand{\stat}[3]{% big number, what it means, source
+  {\usebeamercolor[fg]{alerted text}\fontsize{18}{20}\selectfont\bfseries #1}\par
+  {\footnotesize #2}\par
+  {\tiny\textcolor{gray}{#3}}\par\smallskip}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\hd}[1]{\begin{tabular}[b]{@{}c@{}}#1\end{tabular}}% two-line table header
+
+\title{Hidden Risk}
+\subtitle{How much of the fishing risk to protected species inside and around the Galápagos Marine Reserve is invisible to AIS?}
+\author{Aldrin Chavez, Lilibeth Palacios}
+\institute{Conservation Biology -- Research proposal \quad$\cdot$\quad SDG 14: Life Below Water}
+\date{\today}
+\titlegraphic{\hfill\includegraphics[height=1.2cm]{figures/Logo-YT-Azul-Transparencia (1).png}}
+
+\begin{document}
+
+\maketitle
+
+% =====================================================================================
+\begin{frame}{Why this matters}
+\begin{columns}[T,onlytextwidth]
+\column{0.56\textwidth}
+\small
+\begin{itemize}
+  \item The \textbf{Galápagos Marine Reserve} (GMR, 133{,}000\,km\textsuperscript{2}) bans industrial fishing.
+  \item Four threatened species (\textbf{silky shark, scalloped hammerhead, leatherback turtle, Galápagos petrel}) \textbf{move in and out} of the reserve and meet industrial longliners and purse seiners outside it.
+  \item Fishing risk is measured with \vis{AIS}, the position signal that vessels broadcast. But AIS can be \hid{switched off}: fishing during those gaps is invisible, so \alert{the risk is underestimated}.
+\end{itemize}
+\column{0.38\textwidth}
+\stat{69\%}{of artisanal vessels caught with illegal longlines in the GMR had their AIS off}{Romero-Caicedo et al.\ 2025}
+\stat{$\sim$75\%}{of industrial fishing vessels worldwide are not publicly tracked}{Paolo et al.\ 2024}
+\stat{up to 24\%}{of predator--fishing overlap was unseen in the NE Pacific}{Welch et al.\ 2024}
+\end{columns}
+\end{frame}
+
+% =====================================================================================
+\begin{frame}{What is already known}
+\centering\footnotesize
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Study & Region & Species & \hd{Visible\\fishing} & \hd{Hidden\\fishing} & \hd{Boundary\\effect}\\
+\midrule
+Chinacalle-Martínez et al.\ 2024 & Galápagos & \no & \yes & \no & \yes\\
+Romero-Caicedo et al.\ 2025 & Galápagos & \no & \yes & case records & \no\\
+Vaudo et al.\ 2026 & Galápagos & silky shark & \yes & \no & partial\\
+Welch et al.\ 2024 & NE Pacific & 14 predators & \yes & \yes & \no\\
+\midrule
+\textbf{This proposal} & \textbf{Galápagos} & \textbf{4 species} & \yes & \yes & \yes\\
+\bottomrule
+\end{tabular}
+
+\vspace{0.8em}
+\begin{alertblock}{Knowledge gap}
+\small No study has estimated \textbf{how much of the fishing risk to protected species in Galápagos is hidden} by AIS gaps.
+Vaudo et al.\ (2026) note, for silky sharks, that AIS-only estimates underestimate the risk, but do not measure by how much.
+\end{alertblock}
+\end{frame}
+
+
+% =====================================================================================
+\begin{frame}{Research question and hypotheses}
+\begin{block}{Research question}
+What fraction of the exposure of \textbf{four protected species} to fishing, \textbf{inside the GMR and up to 100 nautical miles (NM)
+from its boundary}, is hidden by AIS gaps (2017--2025), and how does it vary with
+\textbf{distance to the boundary}, \textbf{ocean conditions}, \textbf{ENSO} and \textbf{between species}?
+\end{block}
+\medskip
+\begin{itemize}
+  \item \textbf{H1 (main):} hidden fishing concentrates near the GMR boundary, as visible fishing does (``fishing the line'').
+  \item \textbf{H2:} hidden exposure is higher where ocean conditions (thermal fronts, high productivity) attract both
+        the species and the tuna fleets.
+  \item \textbf{H3:} the hidden fraction differs between El Niño and La Niña months.
+  \item \textbf{H4:} the hidden fraction differs between species, depending on how much of their habitat lies outside the reserve.
+\end{itemize}
+\end{frame}
+
+% =====================================================================================
+\begin{frame}{Objectives}
+\textbf{General:} quantify the hidden fishing risk for four protected species inside and around the GMR (2017--2025).
+
+\medskip
+\textbf{Specific:}
+\begin{enumerate}
+  \item Map visible fishing every month and \textbf{estimate hidden fishing} from AIS-gap events.
+  \item Model the \textbf{habitat of each species} from its available records, whatever their year, and project it to each month of 2017--2025.
+  \item Estimate each species' \textbf{visible exposure, hidden exposure and hidden fraction}.
+  \item Test whether they vary with \textbf{distance to the boundary, ocean conditions, ENSO and species}, taking into account how many records each species has and from which years.
+  \item Produce a \textbf{surveillance priority map} for managers.
+\end{enumerate}
+\end{frame}
+
+% =====================================================================================
+\begin{frame}{Study area: inside, at the border and outside the GMR}
+\begin{columns}[c,onlytextwidth]
+\column{0.5\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/Galapagos.jpeg}\par
+{\scriptsize\textcolor{gray}{Schematic, not to scale.}}
+\column{0.47\textwidth}
+\small
+\begin{itemize}
+  \item \textbf{Area:} the GMR plus a 100\,NM ring around its boundary. The GMR reaches 40\,NM from the islands' baseline.
+  \item \textbf{Zones} defined by distance to the boundary: inside, border, near outside and far outside.
+  \item \textbf{Grid:} 0.1° cells ($\sim$11\,km), as in Global Fishing Watch; monthly, 2017--2025.
+  \item \textbf{Habitat models:} one per species, trained on its records in the study area or, if these are too few, in the wider Eastern Tropical Pacific.
+  \item \textbf{Why both sides?} Most of the risk is outside, where industrial fishing is legal; the inside is the reference.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% =====================================================================================
+\begin{frame}{Focal species}
+\small
+\begin{tabular}{@{}L{2.6cm}L{3.3cm}cL{6.0cm}@{}}
+\toprule
+Species & Scientific name & IUCN & Why\\
+\midrule
+Silky shark & \textit{Carcharhinus falciformis} & VU & Frequent bycatch in longline and purse-seine fisheries; tracked from the GMR (Vaudo et al.\ 2026)\\
+\addlinespace
+Scalloped hammerhead & \textit{Sphyrna lewini} & CR & Aggregates at Darwin and Wolf; moves between Galápagos, Cocos and Malpelo\\
+\addlinespace
+Leatherback turtle & \textit{Dermochelys coriacea} & CR\textsuperscript{*} & Migration corridor from Costa Rica passes near Galápagos (Shillinger et al.\ 2008)\\
+\addlinespace
+Galápagos petrel & \textit{Pterodroma phaeopygia} & CR & Endemic; foraging trips of up to $\sim$19 days across several EEZs (Proaño et al.\ 2026)\\
+\bottomrule
+\end{tabular}
+
+\medskip
+{\scriptsize \textsuperscript{*}East Pacific subpopulation. Sharks, turtles and seabirds are the groups most often studied
+for fishing risk (Queiroz et al.\ 2019; Welch et al.\ 2024), and each is caught by different gears.}
+\end{frame}
+
+% =====================================================================================
+\begin{frame}{Available records: how many, and from which years}
+\begin{columns}[c,onlytextwidth]
+\column{0.52\textwidth}
+\includegraphics[width=\linewidth]{figures/species_records.png}
+\column{0.45\textwidth}
+\footnotesize
+\begin{itemize}
+  \item \hid{AIS-gap data start in 2017} (shaded). Older records still show \textbf{which ocean conditions} a species uses, so they can train its habitat model.
+  \item \textbf{Hammerhead, petrel:} records before \emph{and} after 2017 $\Rightarrow$ the model can be checked on years it did not see.
+  \item \textbf{Leatherback:} 82 positions of \textbf{3 tracked turtles}, all from 2004--2007.
+  \item \textbf{Silky shark:} only 6 records here; 175 in the wider Eastern Tropical Pacific.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% =====================================================================================
+\begin{frame}{Comparing species with unequal data}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrccll@{}}
+\toprule
+Species & \hd{Records\\study area} & \hd{Records\\E.\ Trop.\ Pacific} & Years & \hd{From\\2017} & Type & \hd{Median distance\\to land}\\
+\midrule
+Silky shark & 6 & 175 & 1991--2018 & 2 & sightings, specimens & too few\\
+Scalloped hammerhead & 198 & 625 & 1994--2022 & 70 & dive surveys & 0.3\,km\\
+Leatherback turtle & 82 & 881 & 2004--2007 & 0 & tracks of 3 turtles & 253\,km\\
+Galápagos petrel & 136 & 142 & 1962--2024 & 75 & sightings, specimens & 4.5\,km\textsuperscript{*}\\
+\bottomrule
+\end{tabular}
+
+{\tiny\textcolor{gray}{OBIS, records with location error $\le$5\,km. Study area: GMR + $\sim$100\,NM. \textsuperscript{*}Records at sea; another 50 are on land (colonies, museum specimens).}}
+
+\raggedright\footnotesize
+\begin{itemize}
+  \item \textbf{Same grid, months and fishing maps} for every species: only the habitat map changes.
+  \item Compare the \textbf{hidden fraction}, a ratio: it does not depend on the scale of each habitat map, which changes with the amount of data.
+  \item Report each species with its \textbf{data level} (records, years, offshore coverage). Silky shark results stay \textbf{provisional} unless its tracks (Vaudo et al.\ 2026) are shared.
+\end{itemize}
+\end{frame}
+
+
+% =====================================================================================
+\begin{frame}{The key idea}
+\centering
+\begin{tikzpicture}[
+    box/.style={rounded corners=4pt, align=center, text width=3.1cm, minimum height=1.15cm, font=\small},
+    op/.style={font=\huge\bfseries, text=ocean}]
+  \node[box, fill=reserve!25] (sp) at (0,0) {\textbf{Where the animals are}\\[2pt]{\footnotesize habitat map of each species}};
+  \node[op] at (2.25,0) {$\times$};
+  \node[box, fill=visible!20] (vis) at (4.5,0.82) {\textbf{Visible fishing}\\[2pt]{\footnotesize AIS on}};
+  \node[box, fill=hidden!25] (hid) at (4.5,-0.82) {\textbf{Hidden fishing}\\[2pt]{\footnotesize during AIS gaps}};
+  \node[font=\Large\bfseries, text=ocean] at (4.5,0) {$+$};
+  \node[draw=ocean!50, dashed, rounded corners=6pt, inner sep=4pt, fit=(vis)(hid),
+        label={[font=\scriptsize, text=ocean]above:Where fishing happens}] {};
+  \node[op] at (6.75,0) {$=$};
+  \node[box, fill=ocean!15, minimum height=2.8cm] at (9.0,0)
+       {\textbf{Exposure (risk)}\\[6pt]{\footnotesize\textcolor{visible}{visible part}\\+\\\textcolor{hidden!85!black}{hidden part}}};
+\end{tikzpicture}
+
+\begin{center}
+\colorbox{ocean!6}{\parbox{0.62\textwidth}{\centering\small\vspace{3pt}
+Hidden fraction $=\dfrac{\text{hidden exposure}}{\text{visible exposure}+\text{hidden exposure}}$\vspace{3pt}}}
+\end{center}
+
+\end{frame}
+
+
+% =====================================================================================
+\begin{frame}{Methods overview}
+\centering
+\begin{tikzpicture}[
+    stepbox/.style={rounded corners=4pt, align=center, text width=3.0cm, minimum height=1.2cm, font=\small},
+    src/.style={font=\scriptsize, text=gray, align=right, text width=2.2cm},
+    arr/.style={-{Stealth[length=3mm]}, thick, ocean}]
+  \node[stepbox, fill=visible!20] (s1) at (0,1.6)  {\textbf{1. Visible fishing}\\{\footnotesize where vessels fish with AIS on}};
+  \node[stepbox, fill=hidden!25]  (s2) at (0,0)    {\textbf{2. Hidden fishing}\\{\footnotesize fishing during AIS gaps}};
+  \node[stepbox, fill=reserve!25] (s3) at (0,-1.6) {\textbf{3. Species habitat}\\{\footnotesize one model per species, projected to 2017--2025}};
+  \node[stepbox, fill=ocean!15] (s4) at (4.1,0) {\textbf{4. Exposure}\\{\footnotesize visible vs.\ hidden}};
+  \node[stepbox, fill=ocean!28, text width=3.4cm] (s5) at (7.9,0) {\textbf{5. Analysis}\\{\footnotesize zones $\cdot$ ocean conditions $\cdot$ ENSO $\cdot$ species\\surveillance priorities}};
+  \node[src, left=0.2cm of s1] {GFW (AIS)};
+  \node[src, left=0.2cm of s2] {GFW (AIS gaps)};
+  \node[src, left=0.2cm of s3] {Records (OBIS/GBIF) + Copernicus};
+  \draw[arr] (s1.east) -- (s4);
+  \draw[arr] (s2.east) -- (s4);
+  \draw[arr] (s3.east) -- (s4);
+  \draw[arr] (s4) -- (s5);
+\end{tikzpicture}
+
+\vspace{1em}
+{\small Steps 1--3 produce monthly maps (2017--2025) on the same grid. Step 4 combines them for each species. Step 5 tests H1--H4.}
+\end{frame}
+
+% =====================================================================================
+\begin{frame}{Methods in brief}
+\small
+\begin{tabular}{@{}L{3.0cm}L{10.0cm}@{}}
+\toprule
+Step & Approach\\
+\midrule
+\vis{1. Visible fishing} & Monthly apparent fishing hours from AIS, by grid cell and gear, focusing on longliners and tuna purse seiners (Global Fishing Watch).\\
+\addlinespace
+\hid{2. Hidden fishing} & From AIS-gap events (where and how long AIS was off) and each vessel's usual fishing activity; reported as a range.\\
+\addlinespace
+\hab{3. Species habitat} & One distribution model per species (e.g., boosted regression trees) linking its records (OBIS data), from any year, to that month's ocean conditions; projected to 2017--2025 and checked on held-out years where possible.\\
+\addlinespace
+\textbf{4. Exposure} & Overlap of each species' habitat with visible vs.\ hidden fishing (Queiroz et al.\ 2019; Welch et al.\ 2024) $\rightarrow$ hidden fraction per species.\\
+\addlinespace
+\textbf{5. Analysis} & Compare zones (H1), ocean conditions (H2), ENSO phases (H3) and species (H4) with generalized additive models; validate with radar detections; map surveillance priorities.\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+% =====================================================================================
+\begin{frame}{Preliminary work: the data pipeline already works}
+\begin{columns}[c,onlytextwidth]
+\column{0.37\textwidth}
+\includegraphics[width=\linewidth]{figures/visible_effort_map.png}
+\column{0.61\textwidth}
+\includegraphics[width=0.8\linewidth]{figures/visible_effort_series.png}
+\footnotesize
+\begin{itemize}
+  \item A Python pipeline (official GFW API client) already downloads, checks and maps apparent fishing.
+  \item Inside the GMR, 2019--2025: \textbf{$\approx$93{,}000 visible fishing hours}, 99.97\% Ecuador-flagged; likely the local artisanal fleet, which must carry AIS by law.
+  \item Data checked: AIS-gap events exist from 2017; OBIS records of the 4 species counted by year and location.
+  \item Next: extend to 2017 and the 100\,NM ring; download AIS gaps; request silky shark tracks.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+
+
+% =====================================================================================
+\begin{frame}{Scope and limitations}
+\small
+\begin{itemize}
+  \item An AIS gap is \textbf{not proof of illegal fishing}, so we call it \emph{unrecorded fishing}.
+  \item Vessels that never use AIS, and gaps not reported by Global Fishing Watch, are missed $\Rightarrow$ results are a \textbf{lower bound}.
+  \item Hidden fishing is estimated under assumptions $\Rightarrow$ reported as a \textbf{range}; exposure is a \textbf{relative index}, not catch.
+  \item \textbf{Unequal data:} hammerhead and petrel records cluster near the islands; the leatherback has 3 turtles tracked in 2004--2007; the silky shark has 6 local records $\Rightarrow$ each species is reported with its \textbf{data level}.
+  \item Records from before 2017 assume \textbf{stable habitat preferences}; checked with held-out years where possible (not for the leatherback).
+  \item 2017--2025 has few ENSO episodes $\Rightarrow$ a \textbf{case comparison}, not a general rule.
+\end{itemize}
+\end{frame}
+
+% =====================================================================================
+
+\appendix
+% =====================================================================================
+\begin{frame}{References}
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item Chinacalle-Martínez et al.\ (2024). Fishing effort dynamics around the Galápagos Marine Reserve as depicted by AIS data. \emph{PLOS ONE}.
+  \item Paolo et al.\ (2024). Satellite mapping reveals extensive industrial activity at sea. \emph{Nature} 625: 85--91.
+  \item Proaño et al.\ (2026). Satellite tracking of Galapagos Petrel \emph{Pterodroma phaeopygia} reveals distribution and movements during chick rearing. \emph{Marine Ornithology} 54.
+  \item Queiroz et al.\ (2019). Global spatial risk assessment of sharks under the footprint of fisheries. \emph{Nature} 572: 461--466.
+  \item Romero-Caicedo et al.\ (2025). Illegal artisanal longline use in the Galapagos Marine Reserve characterized through monitoring and control data. \emph{Frontiers in Marine Science} 12: 1636476.
+  \item Shillinger et al.\ (2008). Persistent leatherback turtle migrations present opportunities for conservation. \emph{PLoS Biology} 6: e171.
+  \item Vaudo et al.\ (2026). Pelagic sharks in parks: marine protected areas in the Eastern Tropical Pacific provide limited protection to silky sharks tracked from the Galapagos Marine Reserve. \emph{Biological Conservation}.
+  \item Welch et al.\ (2024). Unseen overlap between fishing vessels and top predators in the northeast Pacific. \emph{Science Advances} 10: eadl5528.
+\end{itemize}
+\textbf{Data:} Global Fishing Watch API v3; OBIS; GBIF; Copernicus Marine Service; GEBCO; NOAA CPC Oceanic Niño Index; WDPA / Protected Planet.
+\end{frame}
+
+% =====================================================================================
+\begin{frame}[standout]
+Thank you\\[6pt]
+{\normalsize Questions?}
+\end{frame}
+
+\end{document}
